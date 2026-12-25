@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Memories</title>
+
+    <link rel="stylesheet" href="style4.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background-glow"></div>
+    <div class="stars" id="stars"></div>
+
+    <main class="page-container">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <span class="eyebrow">A LITTLE COLLECTION OF US</span>
+
+            <h1>
+                Our Little
+                <span>Memories</span>
+            </h1>
+
+            <p>
+                Beberapa momen sederhana yang selalu ingin aku ingat.
+                Karena setiap kenangan bersamamu punya tempat tersendiri.
+            </p>
+
+            <div class="header-line"></div>
+
+        </header>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="gallery-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">THE MOMENTS</span>
+                    <h2>Captured Memories</h2>
+                </div>
+
+                <span class="photo-count">OUR STORY · 2026</span>
+
+            </div>
+
+
+            <div class="memory-gallery">
+
+                <!-- FOTO 1 -->
+                <div class="memory-item memory-main"
+                    data-photo="assets/foto1.jpg">
+
+                    <img src="assets/foto1.jpg" alt="Our memory 1">
+
+                    <div class="memory-overlay">
+                        <span>01 / A SPECIAL MOMENT</span>
+                        <h3>One of my favorite days.</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- FOTO 2 -->
+                <div class="memory-item memory-second"
+                    data-photo="assets/foto2.jpg">
+
+                    <img src="assets/foto2.jpg" alt="Our memory 2">
+
+                    <span class="memory-number">02</span>
+
+                </div>
+
+
+                <!-- FOTO 3 -->
+                <div class="memory-item memory-third"
+                    data-photo="assets/foto3.jpg">
+
+                    <img src="assets/foto3.jpg" alt="Our memory 3">
+
+                    <span class="memory-number">03</span>
+
+                </div>
+
+
+                <!-- FOTO 4 -->
+                <div class="memory-item memory-fourth"
+                    data-photo="assets/foto4.jpg">
+
+                    <img src="assets/foto4.jpg" alt="Our memory 4">
+
+                    <span class="memory-number">04</span>
+
+                </div>
+
+
+                <!-- FOTO 5 -->
+                <div class="memory-item memory-fifth"
+                    data-photo="assets/foto5.jpg">
+
+                    <img src="assets/foto5.jpg" alt="Our memory 5">
+
+                    <span class="memory-number">05</span>
+
+                </div>
+
+
+                <!-- FOTO 6 -->
+                <div class="memory-item memory-sixth"
+                    data-photo="assets/foto6.jpg">
+
+                    <img src="assets/foto6.jpg" alt="Our memory 6">
+
+                    <span class="memory-number">06</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="gallery-bottom">
+                <span></span>
+                <p>Little moments, endless memories. ♡</p>
+                <span></span>
+            </div>
+
+            <p class="gallery-note">
+                Click on a picture to see it closer.
+            </p>
+
+        </section>
+
+
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox">
+
+            <button
+                class="lightbox-close"
+                id="closeLightbox"
+                aria-label="Close">
+                &times;
+            </button>
+
+            <img
+                src=""
+                alt="Enlarged memory"
+                id="lightboxImage">
+
+        </div>
+
+
+        <!-- PLAYLIST SECTION -->
+        <section class="playlist-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">A SOUNDTRACK FOR US</span>
+                    <h2>Our Little Playlist</h2>
+                </div>
+
+                <span class="music-note">♫ 05 SONGS</span>
+
+            </div>
+
+
+            <div class="music-player">
+
+                <!-- PLAYER TOP -->
+                <div class="player-top">
+
+                    <div class="album-cover" id="albumCover">
+
+                        <div class="cover-decoration">♡</div>
+
+                        <span>
+                            OUR<br>
+                            PLAYLIST
+                        </span>
+
+                    </div>
+
+
+                    <div class="now-playing">
+
+                        <span class="playing-label">
+                            NOW PLAYING
+                        </span>
+
+                        <h3 id="songTitle">
+                            Ed Sheeran - Perfect
+                        </h3>
+
+                        <p id="songArtist">
+                            Our special song
+                        </p>
+
+
+                        <!-- PROGRESS -->
+                        <div class="progress-area">
+
+                            <input
+                                type="range"
+                                id="progress"
+                                value="0"
+                                min="0"
+                                max="100">
+
+                            <div class="time-row">
+
+                                <span id="currentTime">0:00</span>
+
+                                <span id="duration">0:00</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AUDIO -->
+                <audio id="audioPlayer" preload="metadata"></audio>
+
+
+                <!-- CONTROLS -->
+                <div class="player-controls">
+
+                    <button
+                        id="prevButton"
+                        class="control-button"
+                        aria-label="Previous song">
+                        ⏮
+                    </button>
+
+                    <button
+                        id="playButton"
+                        class="play-button"
+                        aria-label="Play">
+                        ▶
+                    </button>
+
+                    <button
+                        id="nextButton"
+                        class="control-button"
+                        aria-label="Next song">
+                        ⏭
+                    </button>
+
+                </div>
+
+
+                <div class="playlist-divider"></div>
+
+
+                <!-- TRACK LIST -->
+                <div class="track-list" id="trackList">
+
+                    <!-- LAGU 1 -->
+                    <button class="track active" data-index="0">
+
+                        <span class="track-number">01</span>
+
+                        <span class="track-info">
+                            <strong>Ed Sheeran - Perfect</strong>
+                            <small>Our special song</small>
+                        </span>
+
+                        <span class="track-symbol">♫</span>
+
+                    </button>
+
+
+                    <!-- LAGU 2 -->
+                    <button class="track" data-index="1">
+
+                        <span class="track-number">02</span>
+
+                        <span class="track-info">
+                            <strong>Stephen Sanchez - Until I Found You</strong>
+                            <small>A song for you</small>
+                        </span>
+
+                        <span class="track-symbol">♫</span>
+
+                    </button>
+
+
+                    <!-- LAGU 3 -->
+                    <button class="track" data-index="2">
+
+                        <span class="track-number">03</span>
+
+                        <span class="track-info">
+                            <strong>Rizky Febian - Hingga Tua Bersama</strong>
+                            <small>Our little story</small>
+                        </span>
+
+                        <span class="track-symbol">♫</span>
+
+                    </button>
+
+
+                    <!-- LAGU 4 -->
+                    <button class="track" data-index="3">
+
+                        <span class="track-number">04</span>
+
+                        <span class="track-info">
+                            <strong>The 1975 - About You</strong>
+                            <small>For my favorite person</small>
+                        </span>
+
+                        <span class="track-symbol">♫</span>
+
+                    </button>
+
+
+                    <!-- LAGU 5 -->
+                    <button class="track" data-index="4">
+
+                        <span class="track-number">05</span>
+
+                        <span class="track-info">
+                            <strong>Yovie & Nuno - Janji Suci</strong>
+                            <small>Forever in my heart</small>
+                        </span>
+
+                        <span class="track-symbol">♫</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p class="playlist-note">
+                Lima lagu, dan semoga semuanya selalu mengingatkanmu padaku. ♡
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+
+            <p>
+                Every picture has a story, and every song has a feeling.
+            </p>
+
+        
+        </footer>
+
+    </main>
+
+
+    <script src="script4.js"></script>
+
+</body>
+</html>

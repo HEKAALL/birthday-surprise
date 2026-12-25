@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Letter For You</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="stars" id="stars"></div>
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <!-- ENVELOPE PAGE -->
+    <main class="page-container" id="mainPage">
+
+        <header class="page-header">
+
+            <p class="eyebrow">
+                <span>✦</span>
+                A LITTLE SURPRISE FOR YOU
+                <span>✦</span>
+            </p>
+
+            <h1>
+                I Have Something
+                <span>For You.</span>
+            </h1>
+
+            <p class="subtitle">
+                Di hari ulang tahunmu yang ke 17, 
+                aku punya beberapa kata yang ingin aku sampaikan kekamu. Semoga kamu suka.
+            </p>
+
+        </header>
+
+        <section class="envelope-section">
+
+            <div class="envelope-wrapper">
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-shadow"></div>
+                    <div class="envelope-back"></div>
+                    <div class="letter-inside"></div>
+
+                    <div class="envelope-front">
+                        <div class="fold fold-left"></div>
+                        <div class="fold fold-right"></div>
+                        <div class="fold fold-bottom"></div>
+                    </div>
+
+                    <div class="envelope-flap"></div>
+
+                    <button
+                        class="wax-seal"
+                        id="waxSeal"
+                        type="button"
+                        aria-label="Open your letter"
+                    >
+                        <span>♥</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="instruction">
+                <span>✧</span>
+                Tap the heart to open your letter
+                <span>✧</span>
+            </p>
+
+        </section>
+
+        <footer class="page-footer">
+            made with love, just for you ♡
+        </footer>
+
+    </main>
+
+
+    <!-- BIRTHDAY REVEAL -->
+    <section class="birthday-reveal" id="birthdayReveal">
+
+        <canvas id="matrixCanvas"></canvas>
+        <div class="reveal-overlay"></div>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown-screen" id="countdownScreen">
+
+            <p class="countdown-caption">
+                SEBENTARRRRR TUNGGGUUUU DULUUUUU............
+            </p>
+
+            <div class="countdown-number" id="countdownNumber">
+                3
+            </div>
+
+            <p class="countdown-caption">
+                Get ready ♡
+            </p>
+
+        </div>
+
+        <!-- BIRTHDAY TEXT -->
+        <div class="birthday-screen" id="birthdayScreen">
+
+            <p class="birthday-eyebrow">
+                ✦ A SPECIAL DAY FOR FEYYA ✦
+            </p>
+
+            <div class="birthday-title">
+                <span class="reveal-word">HAPPY</span>
+                <span class="reveal-word">SWEET</span>
+                <span class="reveal-word">SEVENTEEN</span>
+            </div>
+
+            <p class="birthday-name reveal-word">
+                SAYANGKUUUU YANG CANTIKKKKKKKK
+            </p>
+
+            <div class="birthday-decoration">
+                ♡ <span>✦</span> ♡
+            </div>
+
+            <!-- TAP TO CONTINUE -->
+            <button
+                class="continue-button"
+                id="continueButton"
+                type="button"
+            >
+                TAP TO CONTINUE
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script2.js"></script>
+
+</body>
+</html>

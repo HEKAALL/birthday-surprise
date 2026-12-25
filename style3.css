@@ -1,0 +1,672 @@
+
+/* =====================================
+   1. GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: 'DM Sans', sans-serif;
+    background: #06152c;
+    color: #fff;
+}
+
+
+/* =====================================
+   2. BACKGROUND
+===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #153b68 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #061329,
+            #0b2040 55%,
+            #06152e
+        );
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+}
+
+.glow-one {
+    width: 400px;
+    height: 400px;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2766a6;
+    opacity: 0.17;
+}
+
+.glow-two {
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -100px;
+    background: #3a77b8;
+    opacity: 0.12;
+}
+
+.star {
+    position: absolute;
+    color: #b8d8fa;
+    font-size: 8px;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+
+/* =====================================
+   3. MAIN PAGE
+===================================== */
+
+.letter-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 20px 35px;
+}
+
+.page-heading {
+    text-align: center;
+    max-width: 650px;
+    animation: fadeDown 1s ease both;
+}
+
+.eyebrow {
+    color: #91bde7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+    margin-top: 20px;
+
+    color: #f5f8ff;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.page-heading h1 span {
+    display: block;
+    color: #a9ccf4;
+    font-style: italic;
+}
+
+.heading-description {
+    margin-top: 16px;
+
+    color: #a9bfdc;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   4. LETTER CONTAINER
+===================================== */
+
+.letter-container {
+    width: 100%;
+    max-width: 720px;
+
+    margin-top: 42px;
+    perspective: 1200px;
+}
+
+.letter-paper {
+    position: relative;
+
+    width: 100%;
+    padding: 48px 58px;
+
+    overflow: hidden;
+
+    color: #394354;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf7,
+            #f5eddf
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 5px;
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.32),
+        0 0 35px rgba(99, 170, 230, 0.08);
+
+    opacity: 0;
+    transform: translateY(35px) rotateX(5deg);
+
+    animation: paperAppear 1.2s ease forwards;
+    animation-delay: 0.3s;
+}
+
+.letter-paper::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #6e9cc8,
+        #c2d8ee,
+        #6e9cc8
+    );
+}
+
+.letter-paper::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 90px;
+    height: 90px;
+
+    background: linear-gradient(
+        225deg,
+        rgba(190, 213, 236, 0.5),
+        transparent 65%
+    );
+}
+
+
+/* =====================================
+   5. PAPER DECORATION
+===================================== */
+
+.paper-decoration {
+    color: #7599bb;
+    text-align: center;
+}
+
+.top-decoration {
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.bottom-decoration {
+    margin-top: 35px;
+    font-size: 24px;
+}
+
+
+/* =====================================
+   6. LETTER CONTENT
+===================================== */
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+}
+
+.letter-date {
+    margin-bottom: 24px;
+
+    color: #8294a9;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.letter-content h2 {
+    margin-bottom: 20px;
+
+    color: #233e5d;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.letter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.letter-paragraph {
+    color: #526174;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 2;
+
+    text-align: justify;
+
+    opacity: 0;
+    transform: translateY(12px);
+
+    animation: paragraphAppear 0.8s ease forwards;
+}
+
+.letter-paragraph:nth-child(1) {
+    animation-delay: 0.8s;
+}
+
+.letter-paragraph:nth-child(2) {
+    animation-delay: 1.1s;
+}
+
+.letter-paragraph:nth-child(3) {
+    animation-delay: 1.4s;
+}
+
+.letter-paragraph:nth-child(4) {
+    animation-delay: 1.7s;
+}
+
+.letter-paragraph:nth-child(5) {
+    animation-delay: 2s;
+}
+
+.letter-paragraph:nth-child(6) {
+    animation-delay: 2.3s;
+}
+
+.letter-paragraph:nth-child(7) {
+    animation-delay: 2.6s;
+}
+
+.letter-paragraph:nth-child(8) {
+    animation-delay: 2.9s;
+}
+
+.letter-paragraph.highlight {
+    color: #315d88;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-align: left;
+}
+
+
+/* =====================================
+   7. SIGNATURE
+===================================== */
+
+.letter-signature {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.letter-signature p {
+    color: #7b8ba0;
+    font-size: 12px;
+}
+
+.letter-signature span {
+    color: #315d88;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+}
+
+
+/* =====================================
+   8. FOOTER
+===================================== */
+
+.page-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 35px;
+
+    color: #91b3d7;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.page-footer span:last-child {
+    color: #a8d9ff;
+}
+
+
+/* =====================================
+   9. ANIMATIONS
+===================================== */
+
+@keyframes paperAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotateX(5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+@keyframes paragraphAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.3);
+    }
+}
+
+
+/* =====================================
+   10. RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .letter-page {
+        padding: 45px 15px 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 35px;
+    }
+
+    .heading-description {
+        font-size: 11px;
+    }
+
+    .letter-container {
+        margin-top: 30px;
+    }
+
+    .letter-paper {
+        padding: 35px 25px;
+    }
+
+    .letter-content h2 {
+        font-size: 25px;
+    }
+
+    .letter-paragraph {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .letter-paragraph.highlight {
+        font-size: 16px;
+    }
+
+    .letter-signature span {
+        font-size: 19px;
+    }
+}
+
+
+
+/* =====================================
+   IMPROVED LETTER DESIGN
+===================================== */
+
+.letter-page {
+    padding: 55px 20px 45px;
+}
+
+.page-heading h1 {
+    font-size: clamp(36px, 5vw, 50px);
+    letter-spacing: -0.5px;
+}
+
+.heading-description {
+    color: #b6cbe3;
+}
+
+/* LETTER CARD */
+
+.letter-container {
+    max-width: 760px;
+    margin-top: 38px;
+}
+
+.letter-paper {
+    position: relative;
+    padding: 55px 65px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            #ffffff 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #fffefa,
+            #f4ecdf
+        );
+
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 8px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        0 0 30px rgba(125,180,230,.08);
+}
+
+/* DECORATIVE CORNERS */
+
+.letter-paper::before {
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #789fc5,
+        #c5d9eb,
+        #789fc5,
+        transparent
+    );
+}
+
+.letter-content {
+    max-width: 620px;
+    margin: auto;
+}
+
+.letter-date {
+    display: inline-block;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d9d2c6;
+    letter-spacing: 2.5px;
+}
+
+.letter-content h2 {
+    font-size: 32px;
+    color: #24496c;
+}
+
+.letter-body {
+    gap: 19px;
+}
+
+.letter-paragraph {
+    font-size: 13px;
+    line-height: 2.05;
+    color: #596577;
+}
+
+.letter-paragraph.highlight {
+    margin-top: 5px;
+    padding-left: 15px;
+    border-left: 2px solid #759bc1;
+
+    color: #315b80;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.letter-signature {
+    padding-top: 22px;
+    border-top: 1px solid #ded8ce;
+}
+
+.letter-signature span {
+    font-size: 23px;
+}
+
+
+/* =====================================
+   NEXT PAGE
+===================================== */
+
+.next-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 38px;
+    gap: 15px;
+
+    text-align: center;
+    animation: fadeDown 1s ease both;
+}
+
+.next-page-wrapper p {
+    color: #a9bfdc;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+.next-page-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 14px 30px;
+
+    color: #d8edff;
+    background: rgba(65, 126, 183, .15);
+
+    border: 1px solid rgba(146, 195, 239, .5);
+    border-radius: 40px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.next-page-button span {
+    font-size: 17px;
+    transition: transform .3s ease;
+}
+
+.next-page-button:hover {
+    background: rgba(80, 151, 213, .3);
+    border-color: #b5dcff;
+    box-shadow: 0 0 25px rgba(89, 174, 235, .15);
+    transform: translateY(-3px);
+}
+
+.next-page-button:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .letter-page {
+        padding: 40px 15px;
+    }
+
+    .letter-paper {
+        padding: 38px 25px;
+    }
+
+    .letter-content h2 {
+        font-size: 27px;
+    }
+
+    .letter-paragraph {
+        font-size: 12px;
+        line-height: 1.95;
+    }
+
+    .letter-paragraph.highlight {
+        font-size: 15px;
+    }
+
+    .next-page-wrapper {
+        margin-top: 30px;
+    }
+}

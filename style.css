@@ -1,0 +1,470 @@
+
+/* =====================================
+   1. GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #07152d;
+    --blue: #153c6b;
+    --light-blue: #a9d5ff;
+    --white: #f5f8ff;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            ellipse at 20% 15%,
+            rgba(44, 105, 171, .32),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(35, 91, 157, .30),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #050d20,
+            #0c2343 55%,
+            #07152d
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* =====================================
+   2. BACKGROUND LIGHT
+===================================== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    filter: blur(140px);
+    pointer-events: none;
+}
+
+body::before {
+    background: #2875ba;
+    opacity: .10;
+    top: -220px;
+    left: -120px;
+}
+
+body::after {
+    background: #4a8dd0;
+    opacity: .12;
+    bottom: -250px;
+    right: -100px;
+}
+
+/* =====================================
+   3. STAR PARTICLES
+===================================== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #d8edff;
+    box-shadow: 0 0 10px #8fcaff;
+
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* =====================================
+   4. FALLING HEARTS
+===================================== */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    top: -40px;
+    color: #8ecbff;
+    opacity: 0;
+
+    text-shadow:
+        0 0 12px rgba(94, 174, 255, .7);
+
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   5. MAIN CONTENT
+===================================== */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 750px);
+    text-align: center;
+    padding: 45px 25px;
+
+    animation: appear 1.4s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   6. HEADING
+===================================== */
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #91c9fa;
+    font-weight: 600;
+    margin-bottom: 23px;
+    text-transform: uppercase;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 62px);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.2;
+    color: #f4f8ff;
+
+    text-shadow:
+        0 0 25px rgba(140, 197, 255, .35);
+}
+
+.subheading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    font-style: italic;
+    color: #b8d9f8;
+    margin-top: 2px;
+}
+
+.description {
+    font-size: 12px;
+    color: #a6bedb;
+    margin-top: 18px;
+    letter-spacing: .4px;
+}
+
+.description span {
+    color: #8fcaff;
+}
+
+/* =====================================
+   7. COUNTDOWN
+===================================== */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+
+    max-width: 540px;
+    margin: 38px auto 32px;
+}
+
+.time-box {
+    position: relative;
+}
+
+.time-card {
+    background: rgba(180, 213, 247, .075);
+    border: 1px solid rgba(181, 216, 250, .19);
+    border-radius: 10px;
+
+    padding: 17px 8px 15px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .07);
+
+    transition: .3s ease;
+}
+
+.time-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(156, 207, 255, .5);
+
+    box-shadow:
+        0 8px 30px rgba(61, 140, 219, .15);
+}
+
+.number {
+    display: block;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 600;
+
+    color: #f0f7ff;
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 15px rgba(135, 198, 255, .3);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #91b8df;
+    margin-top: 9px;
+}
+
+/* =====================================
+   8. NEXT BUTTON
+===================================== */
+
+.next-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 185px;
+    padding: 13px 28px;
+
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #315f91,
+        #1b416c
+    );
+
+    color: #dcecff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: not-allowed;
+    opacity: .48;
+
+    box-shadow:
+        0 5px 25px rgba(22, 92, 160, .15);
+
+    transition: all .4s ease;
+}
+
+.next-button.locked {
+    pointer-events: none;
+}
+
+.next-button.unlocked {
+    opacity: 1;
+    cursor: pointer;
+    pointer-events: auto;
+
+    background: linear-gradient(
+        135deg,
+        #65a9ec,
+        #2875bd
+    );
+
+    color: white;
+
+    animation: buttonGlow 2s infinite;
+}
+
+.next-button.unlocked:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 35px rgba(77, 165, 245, .7);
+}
+
+.lock-icon {
+    font-size: 13px;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(77, 165, 245, .3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(77, 165, 245, .7);
+    }
+}
+
+/* =====================================
+   9. STATUS & FOOTER
+===================================== */
+
+.status {
+    font-size: 10px;
+    color: #91afd0;
+    margin-top: 17px;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+
+.unlocked .status {
+    color: #a9d8ff;
+}
+
+.footer {
+    margin-top: 45px;
+
+    color: rgba(185, 212, 241, .5);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* =====================================
+   10. MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: 94%;
+        padding: 30px 12px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+
+    .countdown {
+        gap: 8px;
+        margin: 32px auto 28px;
+    }
+
+    .time-card {
+        padding: 15px 4px 13px;
+    }
+
+    .time-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .description {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .footer {
+        margin-top: 35px;
+    }
+}
+
+@media (max-height: 600px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .countdown {
+        margin: 20px auto;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+}
+
+/* =====================================
+   11. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

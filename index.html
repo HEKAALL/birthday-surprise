@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07152d">
+    <meta name="description" content="A little birthday surprise, made just for you.">
+
+    <title>Her Special Day Is Coming ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="stars" id="stars"></div>
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Main Content -->
+    <main class="container" id="mainContent">
+
+        <p class="eyebrow">✦ A LITTLE SURPRISE FOR YOU ✦</p>
+
+        <h1 class="heading">The World Is</h1>
+        <h2 class="subheading">About to Celebrate You</h2>
+
+        <p class="description">
+            Hari yang ditunggu-tunggu sebentar lagi tiba! Jangan lupa siapkan senyum terbaikmu, karena hari ini tentang kamu.
+            <span>♡</span>
+        </p>
+
+        <!-- Countdown -->
+        <section class="countdown">
+
+            <div class="time-box">
+                <div class="time-card">
+                    <span class="number" id="days">00</span>
+                    <span class="time-label">DAYS</span>
+                </div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-card">
+                    <span class="number" id="hours">00</span>
+                    <span class="time-label">HOURS</span>
+                </div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-card">
+                    <span class="number" id="minutes">00</span>
+                    <span class="time-label">MINUTES</span>
+                </div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-card">
+                    <span class="number" id="seconds">00</span>
+                    <span class="time-label">SECONDS</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Continue Button -->
+        <button class="next-button locked" id="nextButton" disabled>
+            <span>CONTINUE</span>
+            <span class="lock-icon" id="lockIcon">🔒</span>
+        </button>
+
+        <p class="status" id="status">
+            The surprise will unlock at midnight...
+        </p>
+
+        <p class="footer">
+            Made with love, just for you.
+        </p>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
