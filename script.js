@@ -11,7 +11,7 @@ const targetDate = new Date(
 // MODE DEVELOPMENT
 // true  = tombol NEXT bisa langsung diklik
 // false = tombol NEXT menunggu countdown selesai
-const DEV_MODE = false;
+const DEV_MODE = true;
 
 
 /* =====================================
